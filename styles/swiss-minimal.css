@@ -1,0 +1,157 @@
+/* Privo Swiss Minimal redesign — presentation layer only.
+   Existing markup, matching flow, WebSocket contracts and feature logic remain untouched. */
+:root {
+  --bg: #f6f6f2;
+  --card: #ffffff;
+  --text: #171816;
+  --muted: #74766f;
+  --line: #dedfd8;
+  --blue: #245b4a;
+  --pink: #245b4a;
+  --green: #2f795c;
+  --gold: #d7a94a;
+  --g1: #e7ebe3;
+  --g2: #edf0e9;
+  --wall: #173f34;
+  color-scheme: light;
+}
+:root[data-theme="dark"],
+:root[data-theme="amoled"] {
+  --bg: #111411;
+  --card: #1b201b;
+  --text: #f0f2ec;
+  --muted: #a0a79d;
+  --line: #343b33;
+  --blue: #9bc8a9;
+  --pink: #9bc8a9;
+  --green: #9bc8a9;
+  --gold: #d9b66c;
+  --g1: #202a22;
+  --g2: #252b24;
+  --wall: #1c3829;
+  color-scheme: dark;
+}
+* { box-shadow: none !important; }
+html, body {
+  position: static;
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.012em;
+}
+body::before, body::after { display: none; }
+.app {
+  width: 100%;
+  max-width: 1180px;
+  height: var(--h, 100dvh);
+  padding: max(18px, env(safe-area-inset-top)) clamp(16px, 3vw, 42px) max(16px, env(safe-area-inset-bottom));
+}
+.view { width: 100%; }
+.top {
+  min-height: 62px;
+  padding: 10px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 18px; font-weight: 800; letter-spacing: -.055em; }
+.pill { border: 1px solid var(--line); border-radius: 5px; }
+.icon, .hbtn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.hero {
+  width: min(100%, 760px);
+  margin: auto;
+  padding: clamp(28px, 8vh, 90px) 0;
+  text-align: left;
+}
+.hero > svg { display: block; width: 92px; max-height: 92px; margin: 0 0 24px; filter: none; animation: none; }
+h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: .98;
+  letter-spacing: -.075em;
+  font-weight: 760;
+}
+h1 span { color: var(--blue); background: none; -webkit-text-fill-color: currentColor; }
+.sub { max-width: 520px; margin-top: 18px; font-size: clamp(15px, 2vw, 18px); line-height: 1.55; color: var(--muted); }
+.card, .glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.card { padding: clamp(16px, 3vw, 24px); margin-top: 26px; }
+.lab { font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.seg { gap: 8px; }
+.seg button, #gb.pick button, #gb.ttt button, #gb.rps button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.seg button[aria-pressed="true"], .tags button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--card));
+  transform: none;
+}
+.btn {
+  border-radius: 6px;
+  padding: 15px 18px;
+  font-weight: 750;
+  letter-spacing: -.015em;
+}
+.btn.main, .btn.orange, .btn.green {
+  color: #fff;
+  background: #245b4a;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .btn.main,
+:root[data-theme="dark"] .btn.orange,
+:root[data-theme="dark"] .btn.green,
+:root[data-theme="amoled"] .btn.main,
+:root[data-theme="amoled"] .btn.orange,
+:root[data-theme="amoled"] .btn.green { color: #101610; background: #9bc8a9; }
+.btn.ghost { border-radius: 6px; background: transparent; border: 1px solid var(--line); }
+.chips { justify-content: flex-start; }
+.chips span, .tags button { border-radius: 4px; }
+.stage { margin-left: 0; margin-right: 0; }
+.peek { animation: none; }
+.wall { border-radius: 10px; background: var(--wall); }
+.bar { border-radius: 8px; border: 1px solid var(--line); }
+.avatar { border-radius: 7px; background: #e7ebe3; }
+#log { padding: 20px 4px; gap: 14px; }
+.bub { border-radius: 12px; }
+.me .bub { background: #245b4a; border-radius: 12px 12px 3px 12px; }
+.them .bub { background: var(--card); border-radius: 12px 12px 12px 3px; }
+.compose { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.next { border-radius: 6px; background: var(--text); color: var(--bg); }
+.send { border-radius: 6px; background: var(--blue); color: var(--bg); }
+.ov { background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--text); backdrop-filter: blur(5px); }
+.ov svg { animation: none; }
+#panel { border-radius: 8px; }
+#vrec { border-radius: 8px; }
+#gb.c4 { border-radius: 8px; }
+#gb.chess { border-radius: 6px; }
+.toast { border-radius: 6px; }
+@media (min-width: 760px) {
+  .app { padding-left: clamp(32px, 7vw, 100px); padding-right: clamp(32px, 7vw, 100px); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); column-gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .hero > svg { grid-column: 1; grid-row: 1; }
+  .hero h1, .hero .sub { grid-column: 1; }
+  .hero .card, .hero #panel { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+}
+@media (max-width: 759px) {
+  .app { padding-left: 18px; padding-right: 18px; }
+  .hero { padding-top: clamp(28px, 7vh, 60px); }
+  h1 { font-size: clamp(42px, 13vw, 64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
