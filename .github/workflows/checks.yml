@@ -1,0 +1,26 @@
+name: Privo checks
+
+on:
+  push:
+    branches:
+      - redesign/swiss-minimal
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check server syntax
+        run: |
+          node --check server.js
+          node --check stats.js
+      - name: Run redesign regression checks
+        run: npm test
