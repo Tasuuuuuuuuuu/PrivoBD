@@ -190,6 +190,9 @@ h1 span { color: var(--blue); background: none; -webkit-text-fill-color: current
 #flist > * { border-radius: 8px; border: 1px solid var(--line); background: var(--card); }
 .menu, .mbox, .ovl { border-radius: 8px; }
 @media (min-width: 760px) {
+  /* Keep the landing and Friends screens in a single editorial column. */
+  #land .hero, #frs .hero { display: block; }
+  #land .land { max-width: 760px; margin-left: auto; margin-right: auto; }
   #chat .bar { margin-top: 12px; }
   #chat #log { padding: 26px 16px; }
   #chat .compose { margin-bottom: 18px; }
