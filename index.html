@@ -438,6 +438,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <a class="brand brand-lockup" href="#" aria-label="Privo home"><span class="brand-mark"><svg viewBox="0 0 120 112"><use href="#cat"/></svg></span><span>privo<span class="brand-period">.</span></span></a>
     <div class="top-actions"><span class="live-count"><i class="dot"></i><b class="on">…</b><span>here now</span></span><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme">◐</button><div id="thm" class="menu glass" hidden></div></div></div>
   </header>
+  <div id="newp" hidden><i id="newx"></i></div><button id="go2" hidden type="button" aria-hidden="true"></button>
   <div class="discover-layout">
     <div class="discover-copy">
       <p class="eyebrow"><span class="eyebrow-line"></span> A little less scrolling. A little more human.</p>
@@ -593,7 +594,7 @@ function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:in
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
 
 const show=id=>{['land','home','wait','chat','frs'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait');if(id==='home')$('#panel').hidden=true;if(id==='frs'){renderFList();presReq()}syncNavigation(id)};
-function syncNavigation(id){$('.privo-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id))}
+function syncNavigation(id){$('.privo-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$('.privo-nav').style.display=(id==='wait'||id==='chat')?'none':'flex'}
 $('.privo-nav button').forEach(b=>b.addEventListener('click',()=>{if(live&&b.dataset.nav!=='chat'){toast('Finish or leave your current chat first.');return}show(b.dataset.nav);syncNavigation(b.dataset.nav);vib(8)}));
 const originalShow=show;
 
@@ -918,7 +919,7 @@ function saveFriend(code,name){const a=getFr().filter(x=>x.c!==code);a.unshift({
 function delFriend(code){try{localStorage.setItem('pv-friends',JSON.stringify(getFr().filter(x=>x.c!==code)))}catch{}renderFr();renderFList();watchSend()}
 function renameFriend(code){const f=getFr().find(x=>x.c===code);if(!f)return;const n=prompt(L('Friend name'),f.name||'Friend');if(n&&n.trim()){f.name=n.trim().slice(0,24);try{localStorage.setItem('pv-friends',JSON.stringify(getFr().map(x=>x.c===code?f:x)))}catch{}renderFr();renderFList()}}
 const FCOL=['#4f6bff','#ff5c93','#2fd39a','#ff9a3c','#8a7bff','#18b5d6'];
-function renderFList(){const box=$('#flist');if(!box)return;const a=getFr();box.textContent='';$('#fempty').hidden=a.length>0;
+function renderFList(){const box=$('#flist');if(!box)return;const a=getFr();$('#friendCount').textContent=a.length;box.textContent='';$('#fempty').hidden=a.length>0;
   a.forEach((x,i)=>{const st=presence[x.c]||'off',it=document.createElement('div');it.className='fit';
     const av=document.createElement('div');av.className='fav';av.style.background=FCOL[i%FCOL.length];av.textContent=(x.name||'F').trim().charAt(0).toUpperCase();
     const nm=document.createElement('div');nm.className='fnm';const b=document.createElement('b');b.textContent=x.name||'Friend';b.onclick=()=>renameFriend(x.c);
