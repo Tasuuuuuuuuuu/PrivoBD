@@ -1,0 +1,45 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'styles/swiss-minimal.css'), 'utf8');
+const server = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+
+test('Swiss Minimal stylesheet is linked and served with CSS MIME type', () => {
+  assert.match(html, /<link rel="stylesheet" href="\/styles\/swiss-minimal\.css">/);
+  assert.match(server, /['"]\/styles\/swiss-minimal\.css['"]/);
+  assert.match(server, /['"]\.css['"]\s*:\s*['"]text\/css; charset=utf-8['"]/);
+});
+
+test('both theme palettes and responsive breakpoints exist', () => {
+  assert.match(css, /:root\s*\{/);
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  assert.match(css, /:root\[data-theme="amoled"\]/);
+  assert.match(css, /@media\s*\(max-width:\s*759px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*760px\)/);
+});
+
+test('anonymous chat and saved Friends screen remain present without an inbox', () => {
+  assert.match(html, /id="chat"/);
+  assert.match(html, /id="who">Stranger</);
+  assert.match(html, /id="frs"/);
+  assert.match(html, /id="flist"/);
+  assert.doesNotMatch(html, /recent chats|recent conversations|chat history list/i);
+});
+
+test('core client feature hooks remain in the original app', () => {
+  for (const token of ["id=\"random\"", "id=\"fr\"", "id=\"vrec\"", "id=\"game\"", "id=\"report\"", "id=\"block\""]) {
+    assert.ok(html.includes(token), 'Missing expected UI hook: ' + token);
+  }
+  assert.match(html, /new MediaRecorder/);
+  assert.match(html, /pv-friends/);
+  assert.match(html, /new WebSocket/);
+});
+
+test('server keeps the health endpoint and WebSocket server', () => {
+  assert.match(server, /url === '\/health'/);
+  assert.match(server, /new WebSocketServer/);
+});
