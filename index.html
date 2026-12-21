@@ -479,7 +479,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </section>
 
 <section class="view" id="wait" hidden>
-<header class="topbar matching-topbar"><div class="brand brand-lockup"><span class="brand-mark small"><svg viewBox="0 0 120 112"><use href="#cat"/></svg></span><span>privo<span class="brand-period">.</span></span></div><span class="step-label"><i class="status-pulse"></i> MATCHING IN PROGRESS</span><button class="back-link" id="cancel">Cancel search ×</button></header>
+<header class="topbar matching-topbar"><div class="brand brand-lockup"><span class="brand-mark small"><svg viewBox="0 0 120 112"><use href="#cat"/></svg></span><span>privo<span class="brand-period">.</span></span></div><span class="step-label"><i class="status-pulse"></i> MATCHING IN PROGRESS</span><button class="back-link" id="cancelSearch">Cancel search ×</button></header>
 <div class="matching-layout"><div class="matching-copy"><p class="eyebrow"><span class="eyebrow-line"></span> GOOD CONVERSATIONS START SOMEWHERE</p><h2>Somewhere,<br><em>someone's</em> here.</h2><p class="hero-lede" id="matchSub">Finding a person with a story you haven't heard yet.</p><div class="match-steps"><span class="match-step active"><i>01</i> Finding a match</span><span class="match-step"><i>02</i> Say hello</span></div><div class="match-privacy"><span>⌁</span><p><b>Your privacy stays yours.</b><br>No profiles, no history. This moment is just between you two.</p></div></div>
 <div class="matching-visual"><div class="match-orbit orbit-one"></div><div class="match-orbit orbit-two"></div><div class="fishbox" id="fishbox" hidden><p id="mgt">Play while you wait · pick a game</p><div id="mgs"><button data-g="pond" aria-pressed="true"><i>🐟</i>Fishing</button><button data-g="laser" aria-pressed="false"><i>🔴</i>Laser</button><button data-g="bubble" aria-pressed="false"><i>🫧</i>Bubbles</button><button data-g="mouse" aria-pressed="false"><i>🐭</i>Mouse</button><button data-g="pet" aria-pressed="false"><i>🐱</i>Pet</button></div><div class="cvw"><canvas id="pond" aria-label="Waiting mini-game"></canvas><span id="fsc"></span></div><p id="mgh"></p></div><div class="match-art"><div class="scene"><svg class="sv" viewBox="0 0 320 170" role="img" aria-label="A masked cat in a flying saucer looking for someone">
 <defs><linearGradient id="u-ufb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dbbff"/><stop offset="1" stop-color="#3d4fb8"/></linearGradient>
@@ -1111,7 +1111,7 @@ $('#priv').onclick=()=>{$('#panel').hidden=!$('#panel').hidden};
 $('#create').onclick=()=>{if(!$('#ok').checked)return toast('Please confirm you are 18 or older.');mode='private';out({t:'create'})};
 const join=()=>{if(!$('#ok').checked)return toast('Please confirm you are 18 or older.');const c=$('#code').value.trim();if(c.length<6)return toast('Enter the 6-character code.');mode='private';out({t:'join',code:c})};
 $('#join').onclick=join;$('#code').onkeydown=e=>{if(e.key==='Enter')join()};
-$('#cancel').onclick=()=>{out({t:'leave'});fishStop();show('home')};
+$('#cancel').onclick=()=>{out({t:'leave'});fishStop();show('home')};$('#cancelSearch').onclick=()=>$('#cancel').click();
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cs').textContent.replace('-',''));toast('Code copied')}catch{toast('Select and copy the code.')}};
 $('#next').onclick=()=>{
   const go=()=>{if(mode==='random')startRandom();else{out({t:'leave'});show('home')}};
