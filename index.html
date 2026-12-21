@@ -261,6 +261,148 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 .fit .inv{padding:8px 14px;border-radius:12px;background:linear-gradient(100deg,var(--blue),var(--pink));color:#fff;font-weight:700;font-size:13px}.fit .inv:disabled{opacity:.35}
 .fit .fx{background:none;color:var(--muted);font-size:16px;padding:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Privo — editorial product shell */
+:root{--bg:#f6f4ef;--card:#fff;--text:#20231f;--muted:#777b73;--line:#e5e5dd;--blue:#d65d3e;--pink:#e88a68;--green:#6e8c70;--gold:#d7aa62;--g1:#f1d6c7;--g2:#dce6d8;--wall:#242a25;color-scheme:light}
+:root[data-theme=dark],:root[data-theme=amoled]{--bg:#111512;--card:#1a211c;--text:#f2f2e9;--muted:#a3aa9f;--line:#303a32;--blue:#f08a68;--pink:#d9a27d;--green:#9ab79a;--gold:#d7b36e;--g1:#334638;--g2:#59382e;--wall:#202820;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{position:relative;inset:auto;width:100%;height:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.5}
+body::before,body::after{display:none}
+.app{max-width:1440px;min-height:100svh;height:auto;margin:0 auto;padding:0 clamp(22px,6vw,88px) 28px;display:flex;flex-direction:column}
+.view{min-height:calc(100svh - 42px);height:auto;flex:1;animation:view-enter .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes view-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}
+.brand-lockup{font-size:23px;letter-spacing:-1.4px;font-weight:780;gap:10px}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#e9a27f;overflow:hidden}
+.brand-mark svg{width:31px;height:30px}
+.brand-mark.small{width:29px;height:29px;border-radius:10px}.brand-mark.small svg{width:26px}
+.brand-period{color:var(--blue)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.live-count{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin-right:10px}
+.live-count b{color:var(--text);font-size:13px}
+.icon{width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid var(--line);font-size:15px;transition:transform .25s,border-color .25s}
+.icon:hover{transform:translateY(-2px);border-color:var(--blue)}
+.dot{background:var(--green)}
+.privo-nav{position:fixed;z-index:30;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:5px;padding:6px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);box-shadow:0 12px 40px #171b1718}
+.privo-nav button{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:transparent;color:var(--muted);font-size:12px;font-weight:650;transition:background .25s,color .25s,transform .25s}
+.privo-nav button:hover{transform:translateY(-2px);color:var(--text)}
+.privo-nav button.active{background:var(--text);color:var(--bg)}
+.nav-glyph{font-size:17px;line-height:1}
+.discover-layout{min-height:calc(100svh - 155px);display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:5vw;padding:54px 4vw 96px}
+.discover-copy{max-width:590px;position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;margin-bottom:28px}
+.eyebrow-line{display:inline-block;width:27px;height:1px;background:var(--blue)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,6.1vw,82px);line-height:1.04;letter-spacing:-.055em;font-weight:500;margin:0;max-width:760px}
+h1 span,.friends-heading h2 span{color:var(--blue);background:none;-webkit-text-fill-color:currentColor}
+.hero-lede{max-width:420px;color:var(--muted);font-size:clamp(15px,1.4vw,18px);line-height:1.7;margin-top:24px}
+.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:38px}
+.btn{border-radius:5px;padding:16px 19px;font-size:13px;letter-spacing:.01em;font-weight:700;transition:transform .25s,background .25s,box-shadow .25s}
+.btn.main,.btn.orange{display:flex;align-items:center;justify-content:space-between;gap:30px;background:var(--text);color:var(--bg);box-shadow:none}
+.btn.main:hover,.btn.orange:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0002}
+.btn-arrow{font-size:19px;font-weight:400;transition:transform .25s}.btn:hover .btn-arrow{transform:translate(3px,-3px)}
+.text-action{background:none;color:var(--muted);font-size:12px;text-align:left;padding:8px 0}.text-action b{display:block;color:var(--text);font-size:13px;margin-top:3px}
+.trust-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:54px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.trust-row span{display:flex;align-items:center;gap:6px}.trust-row i{font-style:normal;color:var(--blue);font-size:15px}
+.orbit-stage{height:min(60vw,550px);min-height:390px;position:relative;display:grid;place-items:center;isolation:isolate}
+.orbit{position:absolute;border:1px solid var(--line);border-radius:50%;width:min(36vw,440px);aspect-ratio:1;animation:orbit-breathe 7s ease-in-out infinite}
+.orbit-one{transform:rotate(-18deg) scaleY(.72);border-style:dashed}.orbit-two{width:min(27vw,330px);transform:rotate(28deg) scaleY(.78);animation-delay:-3s}
+@keyframes orbit-breathe{50%{opacity:.45;scale:1.04}}
+.mascot-aura{position:absolute;width:min(25vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 17%,transparent),transparent 68%);filter:blur(8px);animation:aura 5s ease-in-out infinite}
+@keyframes aura{50%{transform:scale(1.2);opacity:.55}}
+.mascot-float{position:relative;z-index:2;width:min(22vw,250px);animation:mascot-hover 4.5s ease-in-out infinite;filter:drop-shadow(0 28px 22px #0002)}
+.mascot-float svg{width:100%;overflow:visible}
+@keyframes mascot-hover{0%,100%{transform:translateY(5px) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+.orbit-label{position:absolute;z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--muted);font-size:10px;letter-spacing:.08em;box-shadow:0 8px 24px #00000008}
+.label-a{top:18%;right:4%}.label-b{bottom:20%;left:2%}
+.orbit-caption{position:absolute;bottom:4%;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}
+.status-pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 40%,transparent);animation:status-ring 2s infinite}
+@keyframes status-ring{70%{box-shadow:0 0 0 8px transparent}0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 35%,transparent)}}
+.spark{position:absolute;z-index:4;color:var(--blue);font-size:26px;animation:spark-drift 4s ease-in-out infinite}.spark-a{top:24%;left:18%}.spark-b{right:17%;bottom:29%;animation-delay:-1.2s}.spark-c{top:35%;right:8%;animation-delay:-2s}
+@keyframes spark-drift{50%{transform:translateY(-10px) rotate(35deg);opacity:.5}}
+.landing-foot{display:flex;justify-content:space-between;gap:15px;padding:18px 4vw 4px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;letter-spacing:.12em}
+.landing-foot a{color:inherit;text-decoration:none;margin-left:12px}
+.back-link{background:none;color:var(--muted);font-size:12px;padding:8px 0}.back-link span{margin-left:7px}
+.step-label{color:var(--muted);font-size:10px;letter-spacing:.14em}.step-label i{font-style:normal;color:var(--blue)}
+.setup-layout{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(45px,9vw,140px);max-width:1040px;margin:65px auto 100px;padding:0 24px}
+.setup-intro{padding-top:20px}.setup-heading{font:500 clamp(42px,5vw,64px)/1.08 Georgia,serif;letter-spacing:-.05em;margin:0}
+.setup-intro .eyebrow{margin-bottom:23px}
+.setup-note{display:flex;gap:14px;align-items:flex-start;margin-top:60px;max-width:350px;color:var(--muted);font-size:12px;line-height:1.7}
+.note-symbol{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;color:var(--blue)}
+.setup-note p{margin:0}.setup-note b{color:var(--text)}
+.setup-index{display:flex;gap:22px;margin-top:70px;color:var(--muted);font-size:9px;letter-spacing:.12em}
+.setup-panel{padding:28px 30px;border:1px solid var(--line);background:var(--card);border-radius:8px;box-shadow:0 20px 70px #00000008}
+.setup-section{margin-bottom:25px}
+.section-heading{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.section-heading .number{font:italic 17px Georgia,serif;color:var(--blue)}
+.section-heading h3{font-size:13px;margin:0;font-weight:700}.section-heading p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+.seg button{border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:13px 12px;font-size:12px;transition:border-color .2s,background .2s,transform .2s}
+.seg button:hover{transform:translateY(-2px)}.seg button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card));transform:none}
+.interest-section{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:18px 0}
+.mbi{display:flex;align-items:center;gap:10px;width:100%;padding:5px 0;background:none;text-align:left;color:var(--text);font-size:12px}
+.mbi .plus{color:var(--blue);font-size:18px}.interest-chevron{margin-left:auto;color:var(--muted)}
+.tags{justify-content:flex-start;margin-top:12px}.tags button{border-radius:4px;padding:7px 10px;font-size:11px}
+.tags button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.lab{font-size:11px;color:var(--muted)}
+.consent{font-size:10px;line-height:1.6;margin:18px 0;color:var(--muted)}
+.consent input{accent-color:var(--blue)}
+.start-match{width:100%;margin-top:8px}
+.private-link{width:100%;background:none;color:var(--muted);padding:16px 8px 3px;font-size:11px}.private-link span{color:var(--blue);font-size:16px;margin-left:5px}
+.privacy-foot{border-top:1px solid var(--line);margin-top:19px;padding-top:13px;color:var(--muted);font-size:10px}
+#panel{border:1px solid var(--line);background:var(--bg);border-radius:5px}
+#panel .row input{border-radius:5px;border-color:var(--line)}#panel .row .btn{background:var(--blue)}
+.friends-layout{max-width:1040px;margin:65px auto 120px;padding:0 24px;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(45px,9vw,130px)}
+.friends-heading h2{font:500 clamp(48px,6vw,72px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:0}
+.friends-heading .hero-lede{font-size:14px;max-width:360px;margin-top:20px}
+.friends-count{display:flex;align-items:center;gap:12px;margin-top:55px;color:var(--muted);font-size:11px}
+.count-orbit{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:var(--blue);font-size:18px}
+.friends-count b{color:var(--text);font-size:18px}
+.friends-count small{display:block;font-size:10px}
+.friends-content{padding-top:20px}.friends-list-head{display:flex;justify-content:space-between;align-items:center;padding:0 0 14px;border-bottom:1px solid var(--line);font-size:12px}.friends-list-head span{color:var(--muted);font-size:9px;letter-spacing:.13em}
+.fit{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:14px;margin-top:10px;transition:transform .2s,border-color .2s}.fit:hover{transform:translateX(4px);border-color:var(--blue)}
+.fit .inv{background:var(--text);color:var(--bg);border-radius:5px}.fit .fx{font-size:18px}
+.empty-friends{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--muted)}
+.empty-friends>span{font-size:35px;color:var(--blue);animation:spark-drift 4s infinite}.empty-friends b{color:var(--text);font:500 22px Georgia,serif}.empty-friends small{max-width:250px;font-size:11px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:8px;backdrop-filter:none}
+#chat{max-width:920px;width:100%;margin:0 auto;min-height:calc(100svh - 50px)}
+#log{padding:22px 12px;gap:15px}
+.mrow{animation:message-in .28s cubic-bezier(.2,.7,.2,1)}@keyframes message-in{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+.them .bub{background:var(--card);border:1px solid var(--line)}.me .bub{background:var(--text);color:var(--bg)}
+.compose{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
+.next{border-radius:6px;background:var(--bg);color:var(--text)}.send{background:var(--text);border-radius:7px}
+.wall{background:var(--wall)}
+#wait{max-width:900px;margin:0 auto}.scene{min-height:60vh;justify-content:center}.sv{max-width:390px}.fishbox{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.toast{border-radius:6px;box-shadow:0 12px 35px #0003}
+.menu{border-radius:8px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){
+ .app{padding:0 20px 105px}.view{min-height:calc(100svh - 100px)}
+ .topbar{height:68px}.brand-lockup{font-size:20px}.live-count{font-size:10px}
+ .discover-layout{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:58px 3px 40px;min-height:auto}
+ .discover-copy{order:1}.eyebrow{font-size:9px;margin-bottom:22px}
+ h1{font-size:clamp(43px,12vw,62px);line-height:1.04}
+ .hero-lede{font-size:14px;margin-top:18px}
+ .hero-actions{margin-top:28px;gap:15px}.hero-actions .btn{width:100%}
+ .trust-row{margin-top:29px;gap:13px;font-size:9px}
+ .orbit-stage{order:2;min-height:285px;height:300px;margin-top:10px}
+ .orbit{width:260px}.orbit-two{width:205px}.mascot-float{width:175px}.mascot-aura{width:210px}
+ .label-a{top:14%;right:0}.label-b{bottom:16%;left:0}.orbit-caption{bottom:0;font-size:9px}
+ .landing-foot{font-size:8px;letter-spacing:.06em;flex-wrap:wrap;padding:14px 2px 0}.landing-foot span:last-child{width:100%}
+ .setup-layout,.friends-layout{display:block;margin:35px auto 45px;padding:0 2px}
+ .setup-intro{padding:0}.setup-heading{font-size:44px}.setup-note,.setup-index{display:none}
+ .setup-panel{margin-top:27px;padding:21px 17px}
+ .setup-section{margin-bottom:20px}.section-heading h3{font-size:12px}
+ .friends-heading h2{font-size:54px}.friends-heading .hero-lede{font-size:13px}
+ .friends-count{margin-top:22px}.friends-content{padding-top:35px}
+ .privo-nav{bottom:max(12px,env(safe-area-inset-bottom));width:calc(100% - 28px);justify-content:space-around}
+ .privo-nav button{flex:1;justify-content:center;gap:6px;padding:11px 6px;font-size:10px}
+ .nav-glyph{font-size:16px}
+ #chat{min-height:calc(100svh - 105px)}
+}
+@media(min-width:761px){.app{padding-bottom:32px}.privo-nav{bottom:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 <link rel="stylesheet" href="/styles/swiss-minimal.css">
 </head>
@@ -290,46 +432,48 @@ body.waiting .bgfx{opacity:1;visibility:visible}
 </symbol></defs></svg>
 
 <div class="bgfx" id="bgfx" aria-hidden="true"><div class="grid"></div><i class="neb a"></i><i class="neb b"></i><i class="shoot"></i><svg class="bplanet" viewBox="0 0 70 70"><defs><radialGradient id="b-pl" cx=".35" cy=".3"><stop offset="0" stop-color="#c7adff"/><stop offset="1" stop-color="#5a3fc0"/></radialGradient></defs><circle cx="35" cy="35" r="17" fill="url(#b-pl)"/><ellipse cx="35" cy="37" rx="32" ry="8" fill="none" stroke="#b99bff" stroke-width="3" transform="rotate(-18 35 37)"/></svg><b class="bcloud c1"></b><b class="bcloud c2"></b><b class="bcloud c3"></b></div>
-<div class="app">
+<div class="app"><nav class="privo-nav" aria-label="Main navigation"><button type="button" data-nav="land" class="active"><span class="nav-glyph">⌂</span><span>Discover</span></button><button type="button" data-nav="home"><span class="nav-glyph">✳</span><span>Find a chat</span></button><button type="button" data-nav="frs" id="navFriends"><span class="nav-glyph">♡</span><span>Connections</span></button></nav>
 <section class="view" id="land">
-  <div class="top"><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><div style="display:flex;gap:8px;align-items:center"><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span><button class="icon" id="frsb" aria-label="Friends"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.4 2.9-5.5 6.5-5.5s6.5 2.1 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.5 2.2 3.5 5.2"/></svg></button><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.2.3-2.5 1.7-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><div id="thm" class="menu glass" hidden></div></div></div></div>
-  <div class="hero">
-    <div class="card glass land">
-      <div class="newp" id="newp" role="note"><b>NEW</b><span>Play games with strangers</span><i id="newx" aria-label="Dismiss" role="button">✕</i></div>
-      <svg width="62" height="58"><use href="#cat"/></svg>
-      <p class="bname">Privo</p>
+  <header class="topbar">
+    <a class="brand brand-lockup" href="#" aria-label="Privo home"><span class="brand-mark"><svg viewBox="0 0 120 112"><use href="#cat"/></svg></span><span>privo<span class="brand-period">.</span></span></a>
+    <div class="top-actions"><span class="live-count"><i class="dot"></i><b class="on">…</b><span>here now</span></span><button class="icon" id="lang" aria-label="Language">বাং</button><div class="mw"><button class="icon" id="theme" aria-label="Choose theme">◐</button><div id="thm" class="menu glass" hidden></div></div></div>
+  </header>
+  <div class="discover-layout">
+    <div class="discover-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A little less scrolling. A little more human.</p>
       <h1 data-k="h1">Behind the mask,<br><span>say what you mean</span></h1>
-      <p class="sub" data-k="sub">No signup. No profile. Chats vanish when you leave.</p>
-      <p class="onl"><i class="dot"></i><b class="on">…</b><span>online now</span></p>
-      <div class="cta"><button class="btn main" id="go">Start chatting</button><button class="arrow" id="go2" aria-label="Start chatting">→</button></div>
-      <button class="btn orange ghost" id="goCode">Have a friend code? Join</button>
-      <div style="text-align:center"><span class="zh">🔒 Zero history</span></div>
-      <ul class="checks"><li>No signup, no profile</li><li>Chats are temporary</li><li>Deleted when you leave</li></ul>
-      <p class="note" data-k="landnote">We keep no chat history.</p>
+      <p class="hero-lede" data-k="sub">No signup. No profile. Chats vanish when you leave.</p>
+      <div class="hero-actions"><button class="btn main" id="go"><span>Start a conversation</span><span class="btn-arrow">↗</span></button><button class="text-action" id="goCode">Have a friend code? <b>Join a room ↗</b></button></div>
+      <div class="trust-row"><span><i>✳</i> No account</span><span><i>⌁</i> No chat archive</span><span><i>◌</i> Just a moment</span></div>
     </div>
-    <p class="legal" data-k="legal">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+    <div class="orbit-stage" aria-label="Privo's friendly mascot">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-label label-a">stay curious</span><span class="orbit-label label-b">meet someone new</span>
+      <div class="mascot-aura"></div><div class="mascot-float"><svg viewBox="0 0 120 112" role="img" aria-label="Privo cat mascot"><use href="#cat"/></svg></div>
+      <span class="spark spark-a">✳</span><span class="spark spark-b">✦</span><span class="spark spark-c">·</span>
+      <div class="orbit-caption"><span class="status-pulse"></span><span><b class="on">…</b> people around the world are here</span></div>
+    </div>
   </div>
+  <div class="landing-foot"><span>YOUR SPACE TO SAY HELLO</span><span>18+ · ANONYMOUS BY DESIGN</span><span><a href="/terms">Terms</a> <a href="/privacy">Privacy</a> <a href="#" id="fbl">Feedback</a></span></div>
 </section>
 
 <section class="view" id="home" hidden>
-  <div class="top"><button class="icon" id="back" aria-label="Back">←</button><div class="brand"><svg width="30" height="28"><use href="#cat"/></svg>Privo</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
-  <div class="hero">
-    <h2 class="h2" data-k="setupT">Set up your chat</h2>
-    <p class="sub" data-k="setupS">Two quick choices, then you are in.</p>
-    <div class="card glass">
-      <p class="lab">I am</p>
-      <div class="seg two" id="me"><button data-v="m" aria-pressed="false">Male</button><button data-v="f" aria-pressed="false">Female</button></div>
-      <p class="lab">Connect with</p>
-      <div class="seg two" id="scope"><button data-v="bd" aria-pressed="false">🇧🇩 Bangladesh</button><button data-v="world" aria-pressed="false">🌍 Worldwide</button></div>
-      <button class="mbi" id="mbi" aria-expanded="false"><span class="plus">＋</span><span id="mbil">Match by interest</span></button>
-      <div id="topics" hidden><p class="lab">Pick up to 3. Numbers show how many people are waiting now.</p><div class="tags" id="tags"></div></div>
+  <header class="topbar">
+    <button class="back-link" id="back" aria-label="Back">← <span>Discover</span></button>
+    <div class="brand brand-lockup"><span class="brand-mark small"><svg viewBox="0 0 120 112"><use href="#cat"/></svg></span><span>privo<span class="brand-period">.</span></span></div>
+    <span class="step-label">01 <i>/</i> 01</span>
+  </header>
+  <div class="setup-layout">
+    <aside class="setup-intro"><p class="eyebrow"><span class="eyebrow-line"></span> THE GOOD PART STARTS HERE</p><h2 class="setup-heading" data-k="setupT">Set up your chat</h2><p class="hero-lede" data-k="setupS">Two quick choices, then you are in.</p><div class="setup-note"><span class="note-symbol">✳</span><p><b>Be yourself, safely.</b><br>Keep personal details private. Treat the person on the other side with care.</p></div><div class="setup-index"><span>01 / YOUR MATCH</span><span>02 / SAY HELLO</span></div></aside>
+    <div class="setup-panel">
+      <div class="setup-section"><div class="section-heading"><span class="number">01</span><div><h3>Who are you?</h3><p>Choose how you identify.</p></div></div><div class="seg two" id="me"><button data-v="m" aria-pressed="false">Male</button><button data-v="f" aria-pressed="false">Female</button></div></div>
+      <div class="setup-section"><div class="section-heading"><span class="number">02</span><div><h3>Where should we look?</h3><p>Choose your conversation pool.</p></div></div><div class="seg two" id="scope"><button data-v="bd" aria-pressed="false">🇧🇩 Bangladesh</button><button data-v="world" aria-pressed="false">🌍 Worldwide</button></div></div>
+      <div class="interest-section"><button class="mbi" id="mbi" aria-expanded="false"><span class="plus">＋</span><span id="mbil">Match by interest</span><span class="interest-chevron">⌄</span></button><div id="topics" hidden><p class="lab">Pick up to 3. Numbers show how many people are waiting now.</p><div class="tags" id="tags"></div></div></div>
       <label class="consent"><input type="checkbox" id="ok"><span data-k="consent">I am <b>18 or older</b>. I'll stay respectful: no harassment, sexual content, spam, numbers, links or personal details.</span></label>
-      <button class="btn main" id="random" disabled>Chat with a stranger</button>
-      <button class="btn orange ghost" id="priv" disabled>Join with a code</button>
+      <button class="btn main start-match" id="random" disabled><span>Find my person</span><span class="btn-arrow">↗</span></button>
+      <button class="private-link" id="priv" disabled>Or join a private room with a code <span>＋</span></button>
       <div id="panel" hidden><button class="btn green" id="create">Create a new code</button><div class="row"><input id="code" maxlength="8" placeholder="Enter a code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="join">Join</button></div></div>
+      <p class="privacy-foot">⌁ Your stranger chat is temporary and isn't saved to an inbox.</p>
     </div>
-    <div class="chips"><span>Zero history</span><span>Text and voice</span><span>Voice effects</span></div>
-    <p class="sub" data-k="hint" style="font-size:12px">Bangladesh connects you only with people in Bangladesh. Worldwide connects you fast, preferring your own country.</p>
   </div>
 </section>
 
@@ -373,8 +517,11 @@ body.waiting .bgfx{opacity:1;visibility:visible}
   <div id="replybar" class="glass" hidden><p id="rt"></p><button id="rx" aria-label="Cancel reply">✕</button></div>
   <div class="compose glass"><button class="next" id="next">Next</button><button class="ice" id="gm" aria-label="Play a game" style="color:var(--text)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.4c-2.4 0-4 2.6-4.5 6.6-.3 2.4.7 3.9 2.3 3.9 1.3 0 2.2-1 3.6-2.3.6-.6 1-.8 2-.8h4c1 0 1.4.2 2 .8 1.4 1.3 2.3 2.3 3.6 2.3 1.6 0 2.6-1.5 2.3-3.9-.5-4-2.1-6.6-4.5-6.6-1.2 0-2 .6-3.6.6h-4c-1.6 0-2.4-.6-3.2-.6z"/><path d="M7.4 10.4v3M5.9 11.9h3"/><circle cx="16.3" cy="10.9" r=".7"/><circle cx="14.9" cy="12.4" r=".7"/><circle cx="17.7" cy="12.4" r=".7"/><circle cx="16.3" cy="13.9" r=".7"/></svg></button><textarea id="in" rows="1" placeholder="Type a message…" maxlength="1000" name="privo-message" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea><button class="ice" id="mic" aria-label="Voice message" style="color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="send" aria-label="Send"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
 </section>
-<section class="view" id="frs" hidden><div class="top"><button class="icon" id="frback" aria-label="Back">←</button><div class="brand">Friends</div><span class="pill glass"><i class="dot"></i><span class="on">…</span> online</span></div>
-  <div class="hero" style="text-align:left"><p class="sub" style="text-align:left">Friends you made in chats. See who is online and invite them to chat.</p><div id="flist"></div><p id="fempty" class="sub" style="text-align:center" hidden>No friends yet. Tap Friend during a chat to add someone.</p></div></section>
+<section class="view" id="frs" hidden>
+  <header class="topbar"><button class="back-link" id="frback" aria-label="Back">← <span>Discover</span></button><div class="brand brand-lockup"><span class="brand-mark small"><svg viewBox="0 0 120 112"><use href="#cat"/></svg></span><span>privo<span class="brand-period">.</span></span></div><span class="step-label">YOUR CIRCLE</span></header>
+  <div class="friends-layout"><div class="friends-heading"><p class="eyebrow"><span class="eyebrow-line"></span> PEOPLE WORTH KEEPING</p><h2>Saved<br><span>connections.</span></h2><p class="hero-lede">The people you chose to meet again. No stranger history, just the friends you both said yes to.</p><div class="friends-count"><span class="count-orbit">✳</span><span><b id="friendCount">—</b><small> saved connections</small></span></div></div><div class="friends-content"><div class="friends-list-head"><b>Your circle</b><span>PRIVATE · ONLY YOU</span></div><div id="flist"></div><p id="fempty" class="empty-friends" hidden><span>✳</span><b>Your circle starts with a hello.</b><small>During a conversation, tap Friend to save a mutual connection here.</small></p></div></div>
+</section>
+
 </div>
 <div id="inv" class="glass" hidden><p id="invt"></p><div class="mb"><button id="invn">Not now</button><button id="invy">Accept</button></div></div>
 <div id="fnm" class="ovl" hidden><div class="mbox glass"><h3>You are friends now!</h3><p>Name this friend</p><input id="fnn" maxlength="24" placeholder="Friend name" autocomplete="off"><p style="margin-top:14px">Your code, in case you ever need it</p><div class="cbx"><b id="fnc"></b><button id="fncc">Copy</button></div><div class="mb" style="margin-top:14px"><button id="fns">Save</button></div></div></div>
@@ -445,7 +592,11 @@ const vv=window.visualViewport;
 function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:innerHeight)+'px');window.scrollTo(0,0);sc()}
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
 
-const show=id=>{['land','home','wait','chat','frs'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait');if(id==='home')$('#panel').hidden=true;if(id==='frs'){renderFList();presReq()}};
+const show=id=>{['land','home','wait','chat','frs'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait');if(id==='home')$('#panel').hidden=true;if(id==='frs'){renderFList();presReq()}syncNavigation(id)};
+function syncNavigation(id){$('.privo-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id))}
+$('.privo-nav button').forEach(b=>b.addEventListener('click',()=>{if(live&&b.dataset.nav!=='chat'){toast('Finish or leave your current chat first.');return}show(b.dataset.nav);syncNavigation(b.dataset.nav);vib(8)}));
+const originalShow=show;
+
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=L(t);document.body.append(e);setTimeout(()=>e.remove(),2800)}
 const out=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else toast('Connecting… try again in a moment.')};
 function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);ws.onopen=()=>watchSend();ws.onmessage=e=>handle(JSON.parse(e.data));ws.onclose=()=>{if(live)endChat(false);setTimeout(connect,1500)}}
@@ -742,7 +893,7 @@ $('#lang').onclick=()=>{LANG=LANG==='bn'?'en':'bn';try{localStorage.setItem('pv-
 /* v6: landing, talk again, leave card */
 $('#go').onclick=$('#go2').onclick=()=>show('home');
 $('#goCode').onclick=()=>{show('home');$('#panel').hidden=false};
-$('#back').onclick=()=>show('land');
+$('#back').onclick=()=>{show('land');syncNavigation('land')};
 (function(){let seen=false;try{seen=localStorage.getItem('pv-new')==='1'}catch{}const p=$('#newp');if(seen)p.hidden=true;$('#newx').onclick=e=>{e.stopPropagation();p.hidden=true;try{localStorage.setItem('pv-new','1')}catch{}};p.onclick=()=>show('home')})();
 let againUntil=0,agI=null;
 function agTick(){const left=Math.ceil((againUntil-Date.now())/1000),b=$('#ag');if(left<=0){b.hidden=true;clearInterval(agI);return}b.hidden=false;b.textContent=L('⟳ Talk again')+' ('+left+'s)'}
@@ -785,7 +936,7 @@ function askFriendName(code){$('#fnn').value='';$('#fnc').textContent=code.slice
   $('#fncc').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Copied')}catch{}};
   $('#fns').onclick=()=>{saveFriend(code,$('#fnn').value.trim()||'Friend');$('#fnm').hidden=true;toast('Friend saved.');party('happy','You are friends now!','Find them in your Friends list.')}}
 function showTyping(){const t=$('#typing');if(!t.firstChild)t.innerHTML='<span class="tyo"></span><span class="tyt"></span><span class="tdots"><b></b><b></b><b></b></span>';t.querySelector('.tyt').textContent=L('Stranger typing')}
-$('#frsb').onclick=()=>show('frs');$('#frback').onclick=()=>show('land');
+$('#frsb')&&($('#frsb').onclick=()=>{show('frs');syncNavigation('frs')});$('#frback').onclick=()=>{show('land');syncNavigation('land')};
 $('#xit').onclick=()=>askConfirm('Exit this chat?','The chat will end for both of you and you will go back home.','Exit',()=>{out({t:'leave'});live=false;gReset();hideBn();hideTip();clearTimeout(tipT);closeRec();['#in','#send','#mic'].forEach(s=>$(s).disabled=true);show('land')});
 (function(){try{if(localStorage.getItem('pv-age')==='1')$('#ok').checked=true}catch{}$('#ok').addEventListener('change',()=>{try{localStorage.setItem('pv-age',$('#ok').checked?'1':'0')}catch{}})})();
 /* themes */
