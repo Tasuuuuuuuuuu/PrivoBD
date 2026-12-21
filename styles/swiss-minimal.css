@@ -466,3 +466,5 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
  #game{margin:6px 7px 0;padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.match-art,.match-spark,.aside-mark{animation:none!important}}
+
+.match-art .cancel{display:none}
