@@ -31,7 +31,7 @@ test('anonymous chat and saved Friends screen remain present without an inbox', 
 });
 
 test('core client feature hooks remain in the original app', () => {
-  for (const token of ["id=\"random\"", "id=\"fr\"", "id=\"vrec\"", "id=\"game\"", "id=\"report\"", "id=\"block\""]) {
+  for (const token of ["id=\"random\"", "id=\"fr\"", "id=\"vrec\"", "id=\"game\"", "id=\"report\"", "id=\"blk\""]) {
     assert.ok(html.includes(token), 'Missing expected UI hook: ' + token);
   }
   assert.match(html, /new MediaRecorder/);
