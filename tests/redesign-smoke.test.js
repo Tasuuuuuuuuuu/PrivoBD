@@ -43,3 +43,21 @@ test('server keeps the health endpoint and WebSocket server', () => {
   assert.match(server, /url === '\/health'/);
   assert.match(server, /new WebSocketServer/);
 });
+
+
+test('matching and live chat use the new responsive editorial workspaces', () => {
+  assert.match(html, /class="matching-layout"/);
+  assert.match(html, /class="matching-visual"/);
+  assert.match(html, /class="conversation-layout"/);
+  assert.match(html, /class="chat-aside"/);
+  assert.match(html, /id="cancelSearch"/);
+  assert.match(css, /\.matching-layout\s*\{/);
+  assert.match(css, /\.conversation-layout\s*\{/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+});
+
+test('motion is purposeful and respects reduced-motion preferences', () => {
+  assert.match(css, /@keyframes\s+match-art-float/);
+  assert.match(css, /@keyframes\s+orbit-breathe/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
