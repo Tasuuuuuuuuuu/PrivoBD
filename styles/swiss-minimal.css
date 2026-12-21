@@ -468,3 +468,77 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(prefers-reduced-motion:reduce){.match-art,.match-spark,.aside-mark{animation:none!important}}
 
 .match-art .cancel{display:none}
+
+
+/* Phase 3 — accessible settings, safety and game surfaces */
+#thm, #menu {
+  min-width: 236px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 18px 50px rgba(15, 25, 18, .14) !important;
+  animation: menu-enter .16s ease-out;
+}
+#thm button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  font-size: 13px;
+}
+#thm button:hover, #thm button:focus-visible,
+#menu .mit:hover, #menu .mit:focus-visible {
+  background: color-mix(in srgb, var(--blue) 9%, var(--card));
+}
+#thm button[aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--blue);
+  font-weight: 800;
+}
+#thm button i { flex: none; width: 17px; height: 17px; margin-right: 10px; }
+#menu { min-width: min(290px, calc(100vw - 36px)); }
+#menu .mit { width: 100%; min-height: 56px; padding: 9px 10px; border-radius: 6px; }
+#menu .mit b { font-size: 13px; letter-spacing: -.01em; }
+#menu .mit small { margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+#menu .mit.danger { color: #b64a45; }
+#menu .msep { height: 1px; margin: 5px 8px; background: var(--line); }
+#theme[aria-expanded="true"], #mn[aria-expanded="true"] { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--card)); }
+@keyframes menu-enter { from { opacity: 0; transform: translateY(5px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+#game { padding: 14px; border-radius: 10px; border-color: var(--line); background: var(--card); }
+#game .gh { min-height: 34px; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+#game .gh b { font-size: 14px; letter-spacing: -.02em; }
+#game .gh span { font-size: 11px; text-align: right; }
+#game .gh button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+#gb { margin-top: 14px !important; }
+#gb button, #ga button { transition: transform .14s ease, border-color .14s ease, background .14s ease; }
+#gb button:hover, #ga button:hover { transform: translateY(-1px); border-color: var(--blue); }
+#gb button:focus-visible, #ga button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; z-index: 2; }
+#ga { margin-top: 12px; gap: 8px; }
+#ga button { min-height: 38px; border-radius: 6px; padding: 9px 14px; }
+#gb .tcard { border-radius: 8px; background: var(--bg); border-color: var(--line); }
+#gb .row2 button { border-radius: 6px; }
+#gb .wcr input { border-radius: 6px; }
+#gb .wcr button { border-radius: 6px; }
+.ovl { z-index: 80; }
+.mbox { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 24px 80px rgba(0,0,0,.2) !important; }
+.mbox h3 { letter-spacing: -.035em; }
+.mbox input, .mbox select, .mbox textarea { border-radius: 6px; }
+.mbox .mb button { border-radius: 6px; min-height: 42px; }
+#cfy, #fby { background: var(--blue); color: #fff; }
+#cfn, #fbn { background: var(--bg); border: 1px solid var(--line); color: var(--text); }
+@media (max-width: 759px) {
+  #thm, #menu { position: fixed; top: 72px; right: 18px; left: auto; max-height: min(65vh, 420px); overflow-y: auto; }
+  #menu.up { top: auto; bottom: 90px; }
+  #game { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #thm, #menu { animation: none; }
+  #gb button, #ga button { transition: none; }
+}
