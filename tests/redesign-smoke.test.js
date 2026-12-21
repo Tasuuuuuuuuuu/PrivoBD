@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -60,4 +61,10 @@ test('motion is purposeful and respects reduced-motion preferences', () => {
   assert.match(css, /@keyframes\s+match-art-float/);
   assert.match(css, /@keyframes\s+orbit-breathe/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test('inline browser application script parses successfully', () => {
+  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+  assert.ok(scripts.length > 0, 'Expected an inline application script');
+  assert.doesNotThrow(() => new vm.Script(scripts[scripts.length - 1][1]), 'Inline application JavaScript should parse');
 });
