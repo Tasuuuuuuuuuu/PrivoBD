@@ -69,3 +69,27 @@ test('inline browser application script parses successfully', () => {
   assert.ok(start >= 0 && end > start, 'Expected an inline application script');
   assert.doesNotThrow(() => new vm.Script(html.slice(start + 8, end)), 'Inline application JavaScript should parse');
 });
+
+
+test('settings menus expose state and support keyboard dismissal/navigation', () => {
+  assert.match(html, /aria-haspopup="true" aria-expanded="false" aria-controls="thm"/);
+  assert.match(html, /aria-controls="menu"/);
+  assert.match(html, /document\.addEventListener\('keydown'/);
+  assert.match(html, /ArrowDown/);
+  assert.match(html, /setAttribute\('aria-expanded','false'\)/);
+  assert.match(css, /#thm, #menu/);
+});
+
+test('safety reporting uses the in-app confirmation flow', () => {
+  assert.match(html, /Your report helps keep Privo safer/);
+  assert.doesNotMatch(html, /confirm\(L\('Report this person and end the chat\?'\)\)/);
+  assert.match(html, /id="blk"/);
+  assert.match(html, /id="report"/);
+});
+
+test('games have a labelled live region and responsive interaction polish', () => {
+  assert.match(html, /id="game" class="glass" role="region" aria-label="Conversation games" aria-live="polite"/);
+  assert.match(css, /#game \.gh/);
+  assert.match(css, /#gb button:focus-visible/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
