@@ -594,8 +594,8 @@ function fit(){document.documentElement.style.setProperty('--h',(vv?vv.height:in
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>window.scrollTo(0,0))}addEventListener('resize',fit);
 
 const show=id=>{['land','home','wait','chat','frs'].forEach(v=>$('#'+v).hidden=v!==id);document.body.classList.toggle('waiting',id==='wait');if(id==='home')$('#panel').hidden=true;if(id==='frs'){renderFList();presReq()}syncNavigation(id)};
-function syncNavigation(id){$('.privo-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$('.privo-nav').style.display=(id==='wait'||id==='chat')?'none':'flex'}
-$('.privo-nav button').forEach(b=>b.addEventListener('click',()=>{if(live&&b.dataset.nav!=='chat'){toast('Finish or leave your current chat first.');return}show(b.dataset.nav);syncNavigation(b.dataset.nav);vib(8)}));
+function syncNavigation(id){$$('.privo-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$('.privo-nav').style.display=(id==='wait'||id==='chat')?'none':'flex'}
+$$('.privo-nav button').forEach(b=>b.addEventListener('click',()=>{if(live&&b.dataset.nav!=='chat'){toast('Finish or leave your current chat first.');return}show(b.dataset.nav);syncNavigation(b.dataset.nav);vib(8)}));
 const originalShow=show;
 
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=L(t);document.body.append(e);setTimeout(()=>e.remove(),2800)}
