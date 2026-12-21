@@ -64,7 +64,8 @@ test('motion is purposeful and respects reduced-motion preferences', () => {
 });
 
 test('inline browser application script parses successfully', () => {
-  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
-  assert.ok(scripts.length > 0, 'Expected an inline application script');
-  assert.doesNotThrow(() => new vm.Script(scripts[scripts.length - 1][1]), 'Inline application JavaScript should parse');
+  const start = html.lastIndexOf('<script>');
+  const end = html.indexOf('</script>', start);
+  assert.ok(start >= 0 && end > start, 'Expected an inline application script');
+  assert.doesNotThrow(() => new vm.Script(html.slice(start + 8, end)), 'Inline application JavaScript should parse');
 });
